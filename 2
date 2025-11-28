@@ -1,0 +1,38 @@
+import java.util.Scanner;
+
+public class ConversorTemperatura {
+
+    public static void main(String[] args) {
+        // Cria um objeto Scanner para ler a entrada do usuário
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("--- Conversor de Temperatura ---");
+
+        // Solicita a temperatura em Celsius ao usuário
+        System.out.print("Digite a temperatura em graus Celsius (°C): ");
+        
+        // Lê o valor digitado pelo usuário (utilizando double para precisão)
+        if (scanner.hasNextDouble()) {
+            double celsius = scanner.nextDouble();
+
+            // Realiza os cálculos de conversão
+            // Fahrenheit (°F) = (Celsius (°C) × 9/5) + 32
+            double fahrenheit = (celsius * 9/5) + 32;
+            
+            // Kelvin (K) = Celsius (°C) + 273.15
+            double kelvin = celsius + 273.15;
+
+            // Exibe os resultados na tela de forma clara e informativa
+            System.out.println("\nResultados da Conversão:");
+            System.out.printf("Temperatura em Celsius:    %.2f °C\n", celsius);
+            System.out.printf("Temperatura em Fahrenheit: %.2f °F\n", fahrenheit);
+            System.out.printf("Temperatura em Kelvin:     %.2f K\n", kelvin);
+
+        } else {
+            System.out.println("Erro: Entrada inválida. Por favor, digite um número.");
+        }
+        
+        // Fecha o scanner para evitar vazamento de recursos
+        scanner.close();
+    }
+}
